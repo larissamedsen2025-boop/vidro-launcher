@@ -28,6 +28,8 @@ public class MainActivity extends Activity {
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{0xFF0B2A5B, 0xFF3D7BD9, 0xFFE8A0BF}));
 
+        GradientDrawable glass = new GradientDrawable();
+        SharedPreferences prefs = getPreferences(MODE_PRIVATE);
         TextClock date = clock("EEEE, d 'de' MMMM", 18);
         date.setPadding(0, dp(24), 0, 0);
         root.addView(date);
@@ -63,10 +65,8 @@ public class MainActivity extends Activity {
 
         dock = new LinearLayout(this);
         dock.setPadding(0, dp(12), 0, dp(8));
-        GradientDrawable glass = new GradientDrawable();
         glass.setStroke(dp(1), 0x99FFFFFF);
         glass.setCornerRadius(dp(36));
-        SharedPreferences prefs = getPreferences(MODE_PRIVATE);
         int level = prefs.getInt("vidro", 64);
         tint(glass, level);
         dock.setBackground(glass);
