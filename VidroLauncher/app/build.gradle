@@ -1,0 +1,6 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.vidro.launcher"
+    compileSdk 34
+    defaultConfig { applicationId "com.vidro.launcher"; minSdk 26; targetSdk 34; versionCode 5; versionName "0.5" }
+}
